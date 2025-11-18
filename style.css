@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 10px;
+}
+
+body {
+    background-color: #EEEEEE;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+}
+
+/* PÁGINA 1 */
+.conter{
+    transform: translate(-300px);
+    padding-bottom: 10%;
+}
+
+h1{
+    font-size: 10rem;
+}
+
+.bolha{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 260px;
+    border: 2px solid black;
+    border-radius: 1.3rem;
+    cursor: pointer;
+}
+
+.bolha > a{
+    text-decoration: none;
+}
+
+.bolha > a > p{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: black;
+}
+
+.bolha:hover{
+    background-color: #a7a5a5;
+}
+
+.img-thumb{
+    position: absolute;
+    top: 80%;
+    left: 80%;
+}
+
+/* ====== PÁGINA 2 ====== */
+
+.body-2{
+    background-color: #F5F9FF;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main{
+    margin-top: 70px;
+    width: 700px;
+    background-color: #fff;
+    border-radius: .8rem;
+    padding: 3.2rem 2.4rem;
+}
+
+.titulo h1{
+    font-size: 4rem;
+}
+
+#create-todo-form{
+    display: flex;
+    width: 100%;
+    gap: .4rem;
+    margin: 30px 0;
+}
+
+.input-description{
+    height: 3.4rem;
+    width: 100%;
+    font-size: 2rem;
+    border-radius: .4rem;
+    border: 1px solid #EEEEEE;
+    padding-left: .8rem;
+}
+
+.input-description:focus{
+    border: 1px solid #054777;
+}
+
+.add-task-btn{
+    width: 7rem;
+    height: 3.5rem;
+    font-size: 2.4rem;
+    background: #2D70FD;
+    border: none;
+    color: #fff;
+    border-radius: .4rem;
+    cursor: pointer;
+}
+
+.tasks{
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    max-height: 23rem;
+    overflow-y: auto;
+}
+
+.task{
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #eee;
+    padding: 1rem;
+    border-radius: .6rem;
+}
+
+.task-title{
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+}
+
+.task-tag{
+    border: 1px solid #ddd;
+    padding: .3rem .7rem;
+    border-radius: 1rem;
+    font-size: 1.2rem;
+    color: #777;
+    margin-right: 10px;
+}
+
+.task-date{
+    font-size: 1.2rem;
+    color: #999;
+}
+
+.complete-btn{
+    margin-top: 10px;
+    background: #2D70FD;
+    color: #fff;
+    border-radius: .4rem;
+    padding: .5rem;
+    cursor: pointer;
+    width: 8rem;
+    border: none;
+}
+
+.complete-btn.icon{
+   
+    width: 20px;
+    height: 20px;
+background-color: #F5F9FF;
+}
+
+.complete-btn:hover{
+    background-color: #054777;
+}
+
+.remove-task-btn{
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    border-radius: .4rem;
+    margin-left: .5rem;
+    padding: .5rem .7rem;
+    cursor: pointer;
+}
+
+/* ===== SEM FUNDO AZUL NA TAREFA COMPLETA ===== */
+.task.completed{
+    background: none !important;
+}
+
+.task.completed .task-title{
+    text-decoration: line-through;
+    color: #6b6b6b;
+}
+
+/* ÍCONE DE CONCLUÍDO */
+.icon{
+    background-image: url(imagens/correto.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.remove-btn{
+    padding: .8rem 1rem;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+hr{
+    margin: 15px 0;
+}
+
+#footer{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    flex-direction:row-reverse;
+}
+
+#footer > p, span{
+    font-size: 1.3rem;
+}
+
+/* Tela média */
+@media (max-width: 768px){
+    h1{
+        font-size: 6rem;
+    }
+
+    main{
+        width: 90%;
+        padding: 2rem;
+    }
+
+    .conter{
+        transform: translate(0);
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* Corrige imagem quebrando */
+   .img-thumb img{
+    width: 140px;
+    height: auto;
+}
+}
+
+/* Tela pequena (CELULAR) */
+@media (max-width: 480px){
+    h1{
+        font-size: 4rem;
+    }
+
+    #create-todo-form{
+        flex-wrap: wrap;
+    }
+
+    .add-task-btn{
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .bolha{
+        width: 200px;
+    }
+
+    .tasks::-webkit-scrollbar {
+        display: none;
+    }
+
+
+
+.img-thumb img{
+    width: 120px;
+    height: auto;
+}
+    /* ====== CORREÇÃO DE QUEBRA NAS TAREFAS ====== */
+    .task{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .task-left{
+        width: 100%;
+    }
+
+    .complete-btn,
+    .remove-task-btn{
+        width: 100%;
+        margin: 4px 0;
+    }
+
+   .bolha > a p{
+    font-size: 1.3rem;
+   }
+}

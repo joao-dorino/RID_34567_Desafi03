@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board de Tarefas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-2">
+
+<main>
+    <header class="titulo">
+        <h1>Board de tarefas</h1>
+    </header>
+
+    <section id="create-todo-section">
+        <form id="create-todo-form">
+            <input type="text" id="description" name="description" class="input-description" placeholder="Nome da tarefa" aria-label="Nome da tarefa">
+            <input type="text" id="description-2" name="description-2" class="input-description" placeholder="Etiqueta" aria-label="Etiqueta">
+            <button type="submit" id="save-task" class="add-task-btn" aria-label="Cadastrar tarefa"> + </button>
+        </form>
+    </section>
+
+    <section class="todo-list-section">
+        <div class="tasks" id="tasks-container"></div>
+    </section>
+
+    <hr>
+
+    <footer id="footer">
+        <p><span id="completed-count">0</span> tarefa(s) concluída(s)</p>
+        <button id="remove-completed" class="remove-btn">Remover concluídas</button>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
